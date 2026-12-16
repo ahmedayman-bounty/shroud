@@ -11,8 +11,9 @@ particular line.
 
 Project page: <https://ahmedayman-bounty.github.io/shroud/>
 
-Demo, 52 seconds, recorded against a live network requester:
-<https://drive.google.com/file/d/1RzNWA6wialkebHyo-fP9JYume6RIhnId/view>
+Demo, 62 seconds, one uncut session against a live network requester:
+<docs/demo/shroud-demo2.mp4>. The raw recording it was rendered from is beside it
+at <docs/demo/shroud-demo2.cast>.
 
 ## What it does
 
@@ -117,6 +118,13 @@ asked for, though not your address. Choose one you are willing to trust with
 that, or run your own.
 
 ## What the demo shows
+
+The take proves the routing across three real flows, shows the wallet refusing
+rather than falling back to clearnet when the proxy is gone, reads a BEP-20
+balance through the mixnet, and moves 0.01 tBNB on BSC testnet with the
+transaction confirmed in block 148781636. Every number in it is measured live,
+and the `.cast` beside the mp4 is the raw recording, so the session can be
+replayed and checked rather than taken on trust.
 
 The recording is one take against the requester named in the shell prompt. It
 runs `doctor`, then `proof`, then starts `balance`. The proof step prints the
