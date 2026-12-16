@@ -9,6 +9,11 @@ puts both inside the mixnet, so the provider sees a network requester in a data
 centre rather than a home connection, and cannot tie a balance check at 3am to a
 particular line.
 
+Project page: <https://ahmedayman-bounty.github.io/shroud/>
+
+Demo, 52 seconds, recorded against a live network requester:
+<https://drive.google.com/file/d/1RzNWA6wialkebHyo-fP9JYume6RIhnId/view>
+
 ## What it does
 
 Three things, in this order of importance.
@@ -110,6 +115,15 @@ tool for it.
 A network requester can see the timing of your connections and the host you
 asked for, though not your address. Choose one you are willing to trust with
 that, or run your own.
+
+## What the demo shows
+
+The recording is one take against the requester named in the shell prompt. It
+runs `doctor`, then `proof`, then `balance` and `token` for a BEP-20 contract.
+The proof step prints the direct address and the mixnet address, and the two are
+different; the second one is the requester's own published IP. Nothing is cut
+out and nothing is staged, which also means the timings in the video are the
+real ones, a couple of seconds per call.
 
 ## Tests
 
