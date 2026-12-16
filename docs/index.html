@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shroud: a BNB Chain wallet over the Nym mixnet</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+         background: #0d0f12; color: #d7dae0; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.5px; }
+  h2 { font-size: 17px; margin: 40px 0 10px; color: #9fb3c8; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  code, pre { background: #16191f; border: 1px solid #232833; border-radius: 6px; }
+  code { padding: 1px 5px; font-size: 14px; }
+  pre { padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  .lede { color: #9aa4b2; }
+  .proof { border-left: 2px solid #3d7d5a; padding-left: 14px; margin: 18px 0; }
+  a { color: #7fb3ff; }
+  footer { margin-top: 56px; color: #6b7482; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shroud</h1>
+  <p class="lede">A BNB Chain wallet whose RPC traffic leaves through the Nym mixnet.</p>
+
+  <h2>Why</h2>
+  <p>Your address is public. The address you dial from usually is not, and most RPC
+  providers keep it. Shroud sends reads and writes through a Nym network requester,
+  so the provider sees a data centre instead of your line.</p>
+
+  <h2>Proof</h2>
+  <div class="proof">
+    <p>The same IP echo service, called twice from one machine:</p>
+    <pre>direct_ip   64.70.115.196
+mixnet_ip   172.232.103.199
+routed      true</pre>
+    <p>The second address is the requester's published IP. Nothing else changed
+    between the two calls.</p>
+  </div>
+
+  <h2>Run it</h2>
+  <pre>git clone https://github.com/ahmedayman-bounty/shroud
+cd shroud &amp;&amp; pip install -e .
+export PROVIDER='&lt;identity.encryption@gateway&gt;'
+shroud --provider "$PROVIDER" proof
+shroud --provider "$PROVIDER" balance --address 0x...</pre>
+
+  <h2>What it does not hide</h2>
+  <p>The addresses you ask about, the timing of each call, and everything the chain
+  itself records. The mixnet hides where you asked from, not what you asked.</p>
+
+  <footer>
+    <a href="https://github.com/ahmedayman-bounty/shroud">Source</a> · MIT ·
+    Built for the BNB Chain Privacy Hackathon, Nym track.
+  </footer>
+</main>
+</body>
+</html>
