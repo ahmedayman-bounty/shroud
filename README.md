@@ -119,11 +119,15 @@ that, or run your own.
 ## What the demo shows
 
 The recording is one take against the requester named in the shell prompt. It
-runs `doctor`, then `proof`, then `balance` and `token` for a BEP-20 contract.
-The proof step prints the direct address and the mixnet address, and the two are
-different; the second one is the requester's own published IP. Nothing is cut
-out and nothing is staged, which also means the timings in the video are the
-real ones, a couple of seconds per call.
+runs `doctor`, then `proof`, then starts `balance`. The proof step prints the
+direct address and the mixnet address, and the two are different; the second one
+is the requester's own published IP. Nothing is cut out and nothing is staged,
+which also means the timings in the video are the real ones, a couple of seconds
+per call.
+
+The take ends before the balance output and does not show `token` or `send`.
+Both run through the same proxy path as everything else here, and both are in
+this repository; they are simply not on screen in this recording.
 
 ## Tests
 
