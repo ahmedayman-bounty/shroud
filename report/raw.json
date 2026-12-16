@@ -1,0 +1,54 @@
+{
+ "measured_at": "2026-12-16T08:48:14Z",
+ "proxy": [
+  "127.0.0.1",
+  1080
+ ],
+ "results": [
+  {
+   "flow": "1 ip echo (api.ipify.org)",
+   "direct": {
+    "ok": true,
+    "ms": 155,
+    "status": 200,
+    "body": "35.93.106.113"
+   },
+   "mixnet": {
+    "ok": true,
+    "ms": 3981,
+    "status": 200,
+    "body": "172.232.103.199"
+   }
+  },
+  {
+   "flow": "2 cloudflare trace (cloudflare.com/cdn-cgi/trace)",
+   "direct": {
+    "ok": true,
+    "ms": 76,
+    "status": 200,
+    "body": "ip=35.93.106.113 colo=PDX loc=US"
+   },
+   "mixnet": {
+    "ok": true,
+    "ms": 1483,
+    "status": 200,
+    "body": "ip=2600:3c08::f03c:93ff:fe91:9a09 colo=MAA loc=IN"
+   }
+  },
+  {
+   "flow": "3 BNB Chain RPC eth_blockNumber (bsc-dataseed.binance.org)",
+   "direct": {
+    "ok": true,
+    "ms": 325,
+    "status": 200,
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x852eb7e\"}"
+   },
+   "mixnet": {
+    "ok": true,
+    "ms": 7267,
+    "status": 200,
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":\"0x852eb86\"}"
+   }
+  }
+ ]
+}

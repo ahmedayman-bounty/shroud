@@ -1,0 +1,7 @@
+flow                                      label      why
+BNB RPC read (chain id, balance, block)   mixnet     every call; rpc.py has no clearnet branch
+BNB RPC write (signed tx broadcast)       mixnet     same proxy; signed locally first
+IP echo inside "shroud proof"             mixnet     through the proxy
+same echo, direct baseline in "proof"     clearnet   the comparison needs a baseline; no wallet data
+Nym client bootstrap (Nym API, nyxd)      clearnet   the mixnet cannot bootstrap itself
+DNS for proxied flows                     requester  hostname goes to the requester in CONNECT
